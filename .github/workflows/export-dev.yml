@@ -1,0 +1,30 @@
+name: Export validated DEV artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed successful Stromspacer validation run
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm successful matching validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_RUN: ${{ inputs.run_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REQUESTED_RUN" > validated-run.json
+          python3 -c "import json; r=json.load(open('validated-run.json')); assert r['conclusion']=='success' and r['name']=='Stromspacer DEV validation'"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: exported-artifacts
+      - name: Store files in dedicated DEV artifact branch
+        run: python3 tools/export_ci.py exported-artifacts
