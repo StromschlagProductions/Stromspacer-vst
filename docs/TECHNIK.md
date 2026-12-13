@@ -109,3 +109,5 @@ Automatisches M/S und Stereobreitenänderungen wurden ohne belastbaren
 Nutzen nicht eingeführt. Trackspacer ist funktionale Inspiration und steht
 nicht für Vergleichsmessungen zur Verfügung; die eigene Betriebsart FOCUS
 0 % ist die dokumentierte technische Vergleichsbasis.
+
+Die konkrete wissenschaftliche Studiengrundlage und deren Grenzen stehen in [FACHQUELLEN.md](FACHQUELLEN.md). Reale Messbeispiele und Skripte: [Messbericht](measurements/MESSUNGEN.md).

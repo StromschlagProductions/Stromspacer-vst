@@ -10,5 +10,7 @@ FOCUS continuous/monotonic; quiet -69 dBFS voice detected; no competition gives 
 96000 Hz: measured stationary worst cut 9.515 dB; per-bell cap 5.26275 dB
 192000 Hz: measured stationary worst cut 9.2093 dB; per-bell cap 5.25915 dB
 Full bypass neutral after smoothing; anti-phase stereo sidechain detected; stereo ratio preserved
-CPU benchmark: 0.672429 s / 10 s stereo audio, 6.72429 % of one core (includes synthesis)
+Block partition invariance: bit identical at 1/17/64/257/1024 samples
+Pause response: active 8.5139 dB, after 30 ms 8.50649 dB, after 3.03 s 0.00114518 dB
+CPU benchmark: 0.607318 s / 10 s stereo audio, 6.07318 % of one core (includes synthesis)
 Audio-thread new allocations: 0; ALL DSP CHECKS PASSED

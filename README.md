@@ -6,6 +6,16 @@ Frequenzselektive Absenkung eines Hintergrundsignals durch einen externen
 Dialog-Sidechain. Zwei Makroregler, eigenständige kausale 28-Band-Engine,
 0 Samples Host- und zusätzliche Transportlatenz. Keine offizielle Veröffentlichung.
 
+## DEV-Downloads
+
+Keine offizielle Veröffentlichung. Vollständig geprüfter Entwicklungsstand
+im eigenen Repository-Branch dev/0.1:
+
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1-DEV-Source.zip)
+- [Hörbeispiele und Messungen](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1-DEV-Audio-Examples.zip)
+- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt)
+
 ## Bedienung
 
 - **AMOUNT 0–100 %**, Startwert 40 %: Intensität der dynamischen Absenkung.

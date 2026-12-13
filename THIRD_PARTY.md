@@ -33,3 +33,8 @@
 
 Weitere Testdaten und reine Auswertungswerkzeuge sind gegebenenfalls separat
 in `docs/measurements/MESSUNGEN.md` genannt; sie werden nicht in den Audioprozessor geladen.
+
+Im Windows-Paket liegen zusätzliche Original-Lizenztexte für die verwendeten
+JUCE-Unterkomponenten unter Licenses/JUCE/ (u. a. zlib, libpng, JPEG,
+HarfBuzz, SheenBidi und VST3). Der vollständige unveränderte Quellbaum mit
+sämtlichen Modulhinweisen ist zusätzlich im zugehörigen Quellpaket enthalten.

@@ -9,6 +9,7 @@ import hashlib
 import json
 import pathlib
 import subprocess
+import struct
 import sys
 import zipfile
 
@@ -21,6 +22,15 @@ if bundle.name != 'Stromspacer.vst3' or not (bundle / 'Contents/x86_64-win/Strom
 metadata = json.loads((bundle / 'Contents/Resources/moduleinfo.json').read_text(encoding='utf-8-sig'))
 if metadata['Version'] != '0.1.0' or metadata['Factory Info']['Vendor'] != 'Stromschlag Audio':
     raise SystemExit('Unexpected VST3 metadata')
+binary = (bundle / 'Contents/x86_64-win/Stromspacer.vst3').read_bytes()
+pe = struct.unpack_from('<I', binary, 0x3c)[0]
+if binary[:2] != b'MZ' or binary[pe:pe+4] != b'PE\x00\x00' or struct.unpack_from('<H', binary, pe+4)[0] != 0x8664:
+    raise SystemExit('Windows AMD64 PE binary required')
+provenance = json.loads((root / 'docs/BUILDINFO.json').read_text(encoding='utf-8'))
+if provenance['tested_code_commit'] != tested or provenance.get('windows_binary_sha256') != hashlib.sha256(binary).hexdigest():
+    raise SystemExit('Binary provenance does not match the recorded validated build')
+if b'v0.1 DEV' not in binary:
+    raise SystemExit('Required GUI footer version prefix missing from binary')
 if not (juce / 'CMakeLists.txt').is_file() or not (juce / 'LICENSE.md').is_file():
     raise SystemExit('Complete JUCE source required')
 tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')

@@ -1,13 +1,14 @@
-Random seed: 0x5550eea
+Started validating: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3
+Random seed: 0x755978b
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
-Starting tests in: pluginval / Scan for plugins located in: /workspace/work/build-stromspacer/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3...
+Starting tests in: pluginval / Scan for plugins located in: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3...
 Num plugins found: 1
 
-Testing plugin: VST3-Stromspacer-325bea44-bcf6602d
+Testing plugin: VST3-Stromspacer-e59f5c97-bcf6602d
 Stromschlag Audio: Stromspacer v0.1.0
-Completed tests in pluginval / Scan for plugins located in: /workspace/work/build-stromspacer/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3
+Completed tests in pluginval / Scan for plugins located in: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 Completed tests in pluginval / Open plugin (cold)
@@ -22,7 +23,7 @@ Plugin name: Stromspacer
 Alternative names: Stromspacer
 SupportsDoublePrecision: yes
 Reported latency: 0
-Reported taillength: 0
+Reported taillength: 1
 Completed tests in pluginval / Plugin info
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin programs...
