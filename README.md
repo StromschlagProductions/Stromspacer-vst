@@ -44,6 +44,8 @@ Routing: [Studio One Pro 8](docs/STUDIO-ONE.md). Engine, Phasenverhalten und
 Grenzen: [Technik](docs/TECHNIK.md). Tatsächliche Prüfnachweise:
 [Testprotokoll](docs/TESTPROTOKOLL.md). Herkunft und Designstand:
 [Referenz](docs/REFERENZ.md). Lizenzen: [Drittanbieter](THIRD_PARTY.md).
+Objektiver Vergleich mit zwei Sprachaufnahmen und Streicherorchester:
+[Messbericht](docs/measurements/MESSUNGEN.md), [Fachquellen](docs/FACHQUELLEN.md).
 
 ## Rebuild
 

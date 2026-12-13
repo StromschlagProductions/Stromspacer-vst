@@ -8,6 +8,8 @@ include(CTest)
 add_executable(DSPTests Tests/DSPTests.cpp)
 target_include_directories(DSPTests PRIVATE Source)
 add_test(NAME DSP COMMAND DSPTests)
+add_executable(SpacerRender tools/render.cpp)
+target_include_directories(SpacerRender PRIVATE Source)
 if(AUDIO_DSP_ONLY)
     return()
 endif()
@@ -19,12 +21,12 @@ else()
         URL_HASH SHA256=53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb)
     FetchContent_MakeAvailable(JUCE)
 endif()
-juce_add_binary_data(StromspacerAssets SOURCES Assets/stromschlag-logo.png Assets/icons/audio-lines.svg)
+juce_add_binary_data(StromspacerAssets SOURCES Assets/stromschlag-logo.png Assets/icons/audio-lines.svg Assets/fonts/selawkb.ttf)
 juce_add_plugin(Stromspacer COMPANY_NAME "Stromschlag Audio" BUNDLE_ID "audio.stromschlag.stromspacer"
     PLUGIN_MANUFACTURER_CODE Strm PLUGIN_CODE Stsp FORMATS VST3 PRODUCT_NAME "Stromspacer"
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
     VST3_CATEGORIES Fx Dynamics EQ COPY_PLUGIN_AFTER_BUILD FALSE)
-target_sources(Stromspacer PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_sources(Stromspacer PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/ProductTypography.cpp)
 target_compile_definitions(Stromspacer PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Stromspacer PRIVATE StromspacerAssets juce::juce_audio_processors juce::juce_gui_basics
     PUBLIC juce::juce_recommended_config_flags)

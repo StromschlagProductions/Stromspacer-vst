@@ -19,7 +19,7 @@ public:
     const juce::String getName() const override {return "Stromspacer";}
     bool acceptsMidi() const override {return false;}
     bool producesMidi() const override {return false;}
-    double getTailLengthSeconds() const override {return 0;}
+    double getTailLengthSeconds() const override {return 1.0;} // Conservative IIR decay; transport remains 0 samples.
     int getNumPrograms() override {return 1;}
     int getCurrentProgram() override {return 0;}
     void setCurrentProgram(int) override {}

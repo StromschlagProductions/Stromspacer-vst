@@ -3,3 +3,4 @@
 /downloads/
 *.zip
 __pycache__/
+/docs/measurements/*.wav

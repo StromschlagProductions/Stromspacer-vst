@@ -84,7 +84,7 @@ std::vector<live::Caption> StromspacerEditor::captions() const {
     const auto bus=stale?juce::String("DISPLAY HOLD"):frame.bus?juce::String::fromUTF8(frame.signal?"SIDECHAIN · SIGNAL":"SIDECHAIN · SILENT"):juce::String::fromUTF8("SIDECHAIN · BUS OFF");
     const auto speech=(!stale && frame.activity>0.15f)?"SPEECH ACTIVE*":"SPEECH PAUSE*";
     std::vector<Caption> out{
-        {"STROMSPACER",{163,38,295,58},32,text,juce::Justification::centredLeft,true},
+        {"STROMSPACER",{163,35,295,65},38,text,juce::Justification::centredLeft,true,FontRole::productTitle},
         {"INTELLIGENT DIALOGUE UNMASKING",{126,101,510,24},14,gold},
         {"SPECTRAL UNMASKING",{42,155,350,25},14,secondary,juce::Justification::centredLeft,true},
         {"BACKGROUND",{76,185,130,22},13,live::input},
@@ -121,14 +121,14 @@ void StromspacerEditor::paintContent(juce::Graphics& g) {
     if(icon)icon->drawWithin(g,{126,52.5f,30,30},juce::RectanglePlacement::centred,1);
     live::ZeroLatencyBadge::paintFrame(g,{466,35.5f,170,64});drawSpectrum(g);
     g.setColour(live::line);g.drawVerticalLine(435,439,579);g.drawHorizontalLine(591,24,636);g.drawHorizontalLine(631,24,636);
-    for(const auto& c:captions())live::label(g,c.text,c.bounds,c.size,c.colour,c.align,c.bold);
+    for(const auto& c:captions())live::label(g,c);
 }
 juce::StringArray StromspacerEditor::layoutProblems() const {
     juce::StringArray issues;const auto labels=captions();
     for(size_t i=0;i<labels.size();++i) {
         const auto& c=labels[i];
         if(!content.getLocalBounds().contains(c.bounds))issues.add("Outside: "+c.text);
-        if(juce::GlyphArrangement::getStringWidth(live::font(c.size,c.bold),c.text)>float(c.bounds.getWidth())+1)issues.add("Truncated: "+c.text);
+        if(juce::GlyphArrangement::getStringWidth(live::captionFont(c),c.text)>float(c.bounds.getWidth())+1)issues.add("Truncated: "+c.text);
         if(c.size>float(c.bounds.getHeight()))issues.add("Height: "+c.text);
         for(size_t j=i+1;j<labels.size();++j)if(c.bounds.intersects(labels[j].bounds))issues.add("Overlap: "+c.text+" / "+labels[j].text);
     }

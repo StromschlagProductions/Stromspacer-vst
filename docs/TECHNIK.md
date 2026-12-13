@@ -24,6 +24,9 @@ denselben Phasengang. Beim neutralen Durchgang fällt auch diese Veränderung
 vollständig weg. Ein bearbeitetes Signal muss nicht sampleweise mit einer
 parallel unbearbeiteten Kopie phasenidentisch sein.
 
+Dem Host wird konservativ eine Sekunde IIR-Ausklingzeit gemeldet. Diese
+Tail-Angabe ist keine Verarbeitungslatenz und fügt keinen Audiopuffer ein.
+
 ## Klassische und sprachgewichtete Analyse
 
 SC-Bandenergie wird auf ihr aktuelles Maximum bezogen und mit Exponent 0,65

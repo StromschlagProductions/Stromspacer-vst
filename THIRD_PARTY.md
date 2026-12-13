@@ -18,13 +18,18 @@
   `Gale-vst/docs/logo-dunkel.png`, Commit
   `3c2242fbf2677ddc45b1d9e7865f9e4f9d69d786`. Markenrechte verbleiben beim
   Rechteinhaber, unabhängig von der Quellcodelizenz.
-- Aktuell native Sans-Serif-Schrift des Betriebssystems, fett für den Titel,
-  entsprechend dem tatsächlich vorgefundenen Referenzstand. Keine externe
-  Fontdatei und keine erfundene Fontlizenz. Siehe ausstehender Fontabgleich.
+- Produkttitel: unverändertes Microsoft Selawik Bold 1.01 aus dem finalen
+  Stromclip-v1.0-Stand, SHA256
+  `f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904`.
+  Copyright 2015 Microsoft Corporation, Reserved Font Name Selawik, SIL
+  Open Font License 1.1. Vollständiger Text in `Assets/fonts/OFL.txt`,
+  Herkunft in `Assets/fonts/ORIGIN.md`. Eingebetteter echter Bold-Schnitt,
+  keine synthetische Fettung oder Betriebssystemersatzschrift im Titel.
+  Funktionale Schriftrollen bleiben native Sans Serif.
 - Eigenständig entwickelte DSP-Engine. Kein Wavesfactory-/Trackspacer-Code,
   keine proprietären Sprachmodelle oder Zielkurven übernommen.
 - pluginval 1.0.4 (Tracktion) wird nur zur Prüfung eingesetzt und separat mit
   SHA256 verifiziert heruntergeladen; nicht Bestandteil der Plugin-Laufzeit.
 
 Weitere Testdaten und reine Auswertungswerkzeuge sind gegebenenfalls separat
-in `docs/MESSUNGEN.md` genannt; sie werden nicht in den Audioprozessor geladen.
+in `docs/measurements/MESSUNGEN.md` genannt; sie werden nicht in den Audioprozessor geladen.

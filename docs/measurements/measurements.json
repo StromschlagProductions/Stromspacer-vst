@@ -1,0 +1,244 @@
+[
+  {
+    "voice": "male",
+    "seconds": 14.0,
+    "input_stoi": 0.5640038653580092,
+    "rows": [
+      {
+        "voice": "male",
+        "amount": 10,
+        "focus": 0,
+        "stoi": 0.5807546958105941,
+        "background_error_ratio": 0.10945628925533409,
+        "background_error_db": -19.21518558454066,
+        "background_level_change_db": -0.8961348227810315,
+        "maximum_eq_cut_db": 1.40553
+      },
+      {
+        "voice": "male",
+        "amount": 20,
+        "focus": 0,
+        "stoi": 0.5967629004487846,
+        "background_error_ratio": 0.20349205723567193,
+        "background_error_db": -13.82905075246454,
+        "background_level_change_db": -1.7457093066328444,
+        "maximum_eq_cut_db": 2.74286
+      },
+      {
+        "voice": "male",
+        "amount": 30,
+        "focus": 0,
+        "stoi": 0.6120366227261703,
+        "background_error_ratio": 0.28466409671579135,
+        "background_error_db": -10.913346096574886,
+        "background_level_change_db": -2.551668555064164,
+        "maximum_eq_cut_db": 4.01522
+      },
+      {
+        "voice": "male",
+        "amount": 40,
+        "focus": 0,
+        "stoi": 0.6265913788343203,
+        "background_error_ratio": 0.3550466419969776,
+        "background_error_db": -8.994291810372562,
+        "background_level_change_db": -3.3168129356743847,
+        "maximum_eq_cut_db": 5.2264
+      },
+      {
+        "voice": "male",
+        "amount": 50,
+        "focus": 0,
+        "stoi": 0.6404713710128502,
+        "background_error_ratio": 0.4163327485742434,
+        "background_error_db": -7.611188526645895,
+        "background_level_change_db": -4.043790730717238,
+        "maximum_eq_cut_db": 6.3815
+      },
+      {
+        "voice": "male",
+        "amount": 60,
+        "focus": 0,
+        "stoi": 0.6536923388816761,
+        "background_error_ratio": 0.46991238480126984,
+        "background_error_db": -6.559662175090157,
+        "background_level_change_db": -4.735094143254676,
+        "maximum_eq_cut_db": 7.48281
+      },
+      {
+        "voice": "male",
+        "amount": 40,
+        "focus": 65,
+        "stoi": 0.6118461594831373,
+        "background_error_ratio": 0.27102202192239994,
+        "background_error_db": -11.339908380976329,
+        "background_level_change_db": -2.4040916219199975,
+        "maximum_eq_cut_db": 4.86028
+      },
+      {
+        "voice": "male",
+        "amount": 40,
+        "focus": 100,
+        "stoi": 0.603352640094592,
+        "background_error_ratio": 0.23399476235395678,
+        "background_error_db": -12.61587727113324,
+        "background_level_change_db": -1.856168963670911,
+        "maximum_eq_cut_db": 4.7417
+      },
+      {
+        "voice": "male",
+        "amount": 60,
+        "focus": 100,
+        "stoi": 0.6220797541253085,
+        "background_error_ratio": 0.3215412574117319,
+        "background_error_db": -9.855265884551308,
+        "background_level_change_db": -2.6685740251272136,
+        "maximum_eq_cut_db": 6.83183
+      }
+    ],
+    "matched_stoi_comparison": {
+      "classic": {
+        "voice": "male",
+        "amount": 40,
+        "focus": 0,
+        "stoi": 0.6265913788343203,
+        "background_error_ratio": 0.3550466419969776,
+        "background_error_db": -8.994291810372562,
+        "background_level_change_db": -3.3168129356743847,
+        "maximum_eq_cut_db": 5.2264
+      },
+      "focused": {
+        "voice": "male",
+        "amount": 60,
+        "focus": 100,
+        "stoi": 0.6220797541253085,
+        "background_error_ratio": 0.3215412574117319,
+        "background_error_db": -9.855265884551308,
+        "background_level_change_db": -2.6685740251272136,
+        "maximum_eq_cut_db": 6.83183
+      },
+      "stoi_difference": -0.004511624709011786,
+      "error_ratio_change_percent": -9.436896627663627
+    }
+  },
+  {
+    "voice": "female",
+    "seconds": 13.910083333333333,
+    "input_stoi": 0.6287338918479015,
+    "rows": [
+      {
+        "voice": "female",
+        "amount": 10,
+        "focus": 0,
+        "stoi": 0.6456881390808233,
+        "background_error_ratio": 0.10900138092535765,
+        "background_error_db": -19.25136000000151,
+        "background_level_change_db": -0.8758620509797075,
+        "maximum_eq_cut_db": 1.37152
+      },
+      {
+        "voice": "female",
+        "amount": 20,
+        "focus": 0,
+        "stoi": 0.6618784650748755,
+        "background_error_ratio": 0.2024762719154085,
+        "background_error_db": -13.872517284047776,
+        "background_level_change_db": -1.6977416514865107,
+        "maximum_eq_cut_db": 2.68302
+      },
+      {
+        "voice": "female",
+        "amount": 30,
+        "focus": 0,
+        "stoi": 0.6772259766199394,
+        "background_error_ratio": 0.2830717553171972,
+        "background_error_db": -10.962069240874238,
+        "background_level_change_db": -2.469151523160976,
+        "maximum_eq_cut_db": 3.93707
+      },
+      {
+        "voice": "female",
+        "amount": 40,
+        "focus": 0,
+        "stoi": 0.6917072395572113,
+        "background_error_ratio": 0.35291918085023927,
+        "background_error_db": -9.046494749431664,
+        "background_level_change_db": -3.193530112656726,
+        "maximum_eq_cut_db": 5.1363
+      },
+      {
+        "voice": "female",
+        "amount": 50,
+        "focus": 0,
+        "stoi": 0.7052944224142579,
+        "background_error_ratio": 0.41374537660530025,
+        "background_error_db": -7.665336924192747,
+        "background_level_change_db": -3.8742061068586873,
+        "maximum_eq_cut_db": 6.2834
+      },
+      {
+        "voice": "female",
+        "amount": 60,
+        "focus": 0,
+        "stoi": 0.71799739490057,
+        "background_error_ratio": 0.4669578878662449,
+        "background_error_db": -6.61444568169604,
+        "background_level_change_db": -4.514369761576064,
+        "maximum_eq_cut_db": 7.38111
+      },
+      {
+        "voice": "female",
+        "amount": 40,
+        "focus": 65,
+        "stoi": 0.6781017624656084,
+        "background_error_ratio": 0.28565001109429855,
+        "background_error_db": -10.883315094719261,
+        "background_level_change_db": -2.4017678310619233,
+        "maximum_eq_cut_db": 4.69871
+      },
+      {
+        "voice": "female",
+        "amount": 40,
+        "focus": 100,
+        "stoi": 0.6703628130699252,
+        "background_error_ratio": 0.25438286900904367,
+        "background_error_db": -11.890242777559731,
+        "background_level_change_db": -1.94020046174435,
+        "maximum_eq_cut_db": 4.57117
+      },
+      {
+        "voice": "female",
+        "amount": 60,
+        "focus": 100,
+        "stoi": 0.68886082857973,
+        "background_error_ratio": 0.3469034449817019,
+        "background_error_db": -9.195827746075233,
+        "background_level_change_db": -2.7488581466204014,
+        "maximum_eq_cut_db": 6.60461
+      }
+    ],
+    "matched_stoi_comparison": {
+      "classic": {
+        "voice": "female",
+        "amount": 40,
+        "focus": 0,
+        "stoi": 0.6917072395572113,
+        "background_error_ratio": 0.35291918085023927,
+        "background_error_db": -9.046494749431664,
+        "background_level_change_db": -3.193530112656726,
+        "maximum_eq_cut_db": 5.1363
+      },
+      "focused": {
+        "voice": "female",
+        "amount": 60,
+        "focus": 100,
+        "stoi": 0.68886082857973,
+        "background_error_ratio": 0.3469034449817019,
+        "background_error_db": -9.195827746075233,
+        "background_level_change_db": -2.7488581466204014,
+        "maximum_eq_cut_db": 6.60461
+      },
+      "stoi_difference": -0.002846410977481284,
+      "error_ratio_change_percent": -1.704564726134894
+    }
+  }
+]

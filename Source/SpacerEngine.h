@@ -72,7 +72,7 @@ public:
     Monitor monitor;
     static constexpr int latencySamples=0;
     void prepare(double rate) noexcept {
-        sr=std::clamp(rate,8000.0,384000.0);
+        sr=std::isfinite(rate)?std::clamp(rate,8000.0,384000.0):48000.0;
         const double top=std::min(16000.0,sr*0.42);
         for(int b=0;b<bands;++b) {
             frequencies[b]=65*std::pow(top/65.0,double(b)/(bands-1));

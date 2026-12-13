@@ -25,24 +25,20 @@ test 1
 1: 96000 Hz: measured stationary worst cut 9.515 dB; per-bell cap 5.26275 dB
 1: 192000 Hz: measured stationary worst cut 9.2093 dB; per-bell cap 5.25915 dB
 1: Full bypass neutral after smoothing; anti-phase stereo sidechain detected; stereo ratio preserved
-1: CPU benchmark: 0.351451 s / 10 s stereo audio, 3.51451 % of one core (includes synthesis)
+1: Block partition invariance: bit identical at 1/17/64/257/1024 samples
+1: Pause response: active 8.5139 dB, after 30 ms 8.50649 dB, after 3.03 s 0.00114518 dB
+1: CPU benchmark: 0.269671 s / 10 s stereo audio, 2.69671 % of one core (includes synthesis)
 1: Audio-thread new allocations: 0; ALL DSP CHECKS PASSED
-1/2 Test #1: DSP ..............................   Passed    5.06 sec
+1/2 Test #1: DSP ..............................   Passed    4.63 sec
 test 2
     Start 2: Processor
 
 2: Test command: /workspace/work/build-stromspacer/ProcessorTests_artefacts/Release/ProcessorTests
 2: Working Directory: /workspace/work/build-stromspacer
 2: Test timeout computed to be: 1500
-2: /workspace/work/Stromspacer-vst/Tests/ProcessorTests.cpp:16 b.getSample(c,i)==0
-2/2 Test #2: Processor ........................***Failed    0.14 sec
-/workspace/work/Stromspacer-vst/Tests/ProcessorTests.cpp:16 b.getSample(c,i)==0
+2: Processor: mono/stereo/5.1/7.1 x disabled/mono/stereo sidechain; no leakage; host latency 0; state/parameters; editor scale/recall PASSED
+2/2 Test #2: Processor ........................   Passed    1.71 sec
 
+100% tests passed out of 2
 
-50% tests passed, 1 tests failed out of 2
-
-Total Test time (real) =   5.20 sec
-
-The following tests FAILED:
-	  2 - Processor (Failed)
-Errors while running CTest
+Total Test time (real) =   6.34 sec

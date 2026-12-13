@@ -1,0 +1,5 @@
+Stromspacer-0.1-DEV-75.png: 495 x 495; layout passed; real JUCE editor / synthetic harmonic input
+Stromspacer-0.1-DEV-100.png: 660 x 660; layout passed; real JUCE editor / synthetic harmonic input
+Stromspacer-0.1-DEV-125.png: 825 x 825; layout passed; real JUCE editor / synthetic harmonic input
+Stromspacer-0.1-DEV-150.png: 990 x 990; layout passed; real JUCE editor / synthetic harmonic input
+Stromspacer-0.1-DEV-200.png: 1320 x 1320; layout passed; real JUCE editor / synthetic harmonic input

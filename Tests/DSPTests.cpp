@@ -49,10 +49,16 @@ void neutrality() {
     std::cout<<"Neutral: bit exact without sidechain, at Amount 0, and after 9 s release; 44.1/48/96/192 kHz\n";
 }
 void latencyAndLeak() {
-    Rig r;r.run(0.2,1000,1000,{100,0,false});
-    r.l.fill(0);r.r.fill(0);r.l[0]=1;r.r[0]=1;
-    r.e.process(r.main,2,257,r.side,1,{100,0,false});
-    CHECK(r.l[0]>0.1);CHECK(Engine::latencySamples==0);
+    for(double rate:{44100.,48000.,96000.,192000.}) {
+        Rig r(rate);r.run(0.2,1000,1000,{100,0,false});
+        // Reset signal-filter history while keeping a developed detector/EQ
+        // by first allowing the main signal to become silent under steady SC.
+        for(int block=0;block<100;++block){r.l.fill(0);r.r.fill(0);r.e.process(r.main,2,257,r.side,1,{100,0,false});}
+        r.l.fill(0);r.r.fill(0);r.l[0]=1;r.r[0]=1;
+        r.e.process(r.main,2,257,r.side,1,{100,0,false});
+        CHECK(r.l[0]>0.1);CHECK(Engine::latencySamples==0);
+        CHECK(std::max_element(r.l.begin(),r.l.end())==r.l.begin());
+    }
     Rig leak;
     for(int j=0;j<800;++j){leak.l.fill(0);leak.r.fill(0);leak.s.fill(0.5);leak.e.process(leak.main,2,257,leak.side,1,{100,100,false});for(auto x:leak.l)CHECK(x==0);for(auto x:leak.r)CHECK(x==0);}
     std::cout<<"Transport: first output at sample 0 with active EQ; sidechain leakage exactly 0\n";
@@ -105,4 +111,22 @@ void performance() {
     const double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     std::cout<<"CPU benchmark: "<<seconds<<" s / 10 s stereo audio, "<<seconds*10<<" % of one core (includes synthesis)\n";
 }
-int main(){try{neutrality();latencyAndLeak();selectivity();stabilityAndBound();bypassAndStereo();performance();CHECK(allocations==0);std::cout<<"Audio-thread new allocations: "<<allocations<<"; ALL DSP CHECKS PASSED\n";return 0;}catch(const std::exception& e){track=false;std::cerr<<e.what()<<'\n';return 1;}}
+void blockInvariance() {
+    constexpr int n=12000;
+    std::vector<double> source(n),sc(n),reference;
+    for(int i=0;i<n;++i){source[i]=0.1*std::sin(2*pi*700*i/48000);sc[i]=i%4000<2300?0.1*std::sin(2*pi*1700*i/48000):0;}
+    for(int size:{1,17,64,257,1024}) {
+        Engine e;e.prepare(48000);auto out=source;
+        for(int i=0;i<n;i+=size){double* m[1]{out.data()+i};const double* s[1]{sc.data()+i};e.process(m,1,std::min(size,n-i),s,1,{73,82,false});}
+        if(reference.empty())reference=out;else CHECK(reference==out);
+    }
+    std::cout<<"Block partition invariance: bit identical at 1/17/64/257/1024 samples\n";
+}
+void timing() {
+    Rig r;r.run(0.8,1000,1000,{100,0,false});const double active=-r.e.responseDb(1000);
+    r.run(0.03,0,1000,{100,0,false},1,0);const double shortPause=-r.e.responseDb(1000);
+    CHECK(shortPause>active*0.7);
+    r.run(3.0,0,1000,{100,0,false},1,0);const double longPause=-r.e.responseDb(1000);CHECK(longPause<0.1);
+    std::cout<<"Pause response: active "<<active<<" dB, after 30 ms "<<shortPause<<" dB, after 3.03 s "<<longPause<<" dB\n";
+}
+int main(){try{neutrality();latencyAndLeak();selectivity();stabilityAndBound();bypassAndStereo();blockInvariance();timing();performance();CHECK(allocations==0);std::cout<<"Audio-thread new allocations: "<<allocations<<"; ALL DSP CHECKS PASSED\n";return 0;}catch(const std::exception& e){track=false;std::cerr<<e.what()<<'\n';return 1;}}

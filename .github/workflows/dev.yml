@@ -1,5 +1,11 @@
 name: Stromspacer DEV validation
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['docs/**', 'README.md', 'THIRD_PARTY.md']
+  pull_request:
+  workflow_dispatch:
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 2
 permissions:
   contents: read
 concurrency:

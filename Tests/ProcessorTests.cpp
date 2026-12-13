@@ -22,7 +22,10 @@ int main(){try{
     CHECK(std::abs(restored.parameters.getRawParameterValue("spacer.amount")->load()-73.5f)<0.001f);CHECK(restored.editorSide()==825);
     restored.prepareToPlay(44100,64);CHECK(restored.getLatencySamples()==0);
     CHECK(restored.getBypassParameter()!=nullptr);CHECK(restored.supportsDoublePrecisionProcessing());
-    std::unique_ptr<juce::AudioProcessorEditor> editor(restored.createEditor());CHECK(editor->getWidth()==825);
+    std::unique_ptr<juce::AudioProcessorEditor> editor(restored.createEditor());
+    int expected=825;
+    if(const auto* screen=juce::Desktop::getInstance().getDisplays().getDisplayForRect(editor->getScreenBounds()))expected=live::EditorGeometry::fitToScreen(825,screen->userArea.getWidth(),screen->userArea.getHeight());
+    CHECK(editor->getWidth()==expected);
     auto* actual=static_cast<StromspacerEditor*>(editor.get());
     for(int side:{495,660,825,990,1320}){editor->setSize(side,side);CHECK(restored.editorSide()==side);CHECK(actual->layoutProblems().isEmpty());}
     editor.reset();editor.reset(restored.createEditor());CHECK(editor->getWidth()<=1320);
