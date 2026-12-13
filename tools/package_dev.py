@@ -50,7 +50,19 @@ examples = out / (base + 'Audio-Examples.zip')
 docs = [(p, p.relative_to(root).as_posix()) for p in files(root / 'docs') if p.suffix != '.wav']
 common = [(root / n, n) for n in ('README.md', 'LICENSE', 'THIRD_PARTY.md', 'VERSION')]
 assets = [(p, p.relative_to(root).as_posix()) for p in files(root / 'Assets')]
-archive(windows, [(p, 'Stromspacer.vst3/' + p.relative_to(bundle).as_posix()) for p in files(bundle)] + common + docs + assets + [(juce / 'LICENSE.md', 'JUCE-LICENSE.md')])
+license_paths = [
+    'modules/juce_core/zip/zlib/LICENSE',
+    'modules/juce_graphics/unicode/sheenbidi/LICENSE',
+    'modules/juce_graphics/fonts/harfbuzz/COPYING',
+    'modules/juce_graphics/image_formats/pnglib/LICENSE',
+    'modules/juce_graphics/image_formats/jpglib/README',
+    'modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt',
+    'modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt',
+    'modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt',
+    'modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt',
+]
+licenses = [(juce / n, 'Licenses/JUCE/' + n) for n in license_paths]
+archive(windows, [(p, 'Stromspacer.vst3/' + p.relative_to(bundle).as_posix()) for p in files(bundle)] + common + docs + assets + licenses + [(juce / 'LICENSE.md', 'JUCE-LICENSE.md')])
 archive(sources, [(root / n, n) for n in tracked] + [(p, 'third_party/JUCE/' + p.relative_to(juce).as_posix()) for p in files(juce)])
 audio = root / 'docs/measurements'
 archive(examples, [(p, p.name) for p in files(audio) if p.suffix == '.wav' or p.name in ('AUDIO-LIZENZEN.md', 'MESSUNGEN.md', 'measurements.json', 'Real-audio-comparison.png')])

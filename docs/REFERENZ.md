@@ -36,3 +36,10 @@ Der ältere Branch dev/0.1 wurde nicht als Basis verwendet.
 Aktuelle Titeldefinitionen von SpatialLab-vst und Locations-vst wurden nur
 lesend geprüft. Maßgeblich für die tatsächlich eingebettete Schrift ist
 der oben genannte finale Stromclip-v1.0-Stand.
+
+## Ergänzung des Auftraggebers zur GUI-Version
+
+Die untere Fußzeile zeigt verbindlich **LIVE SERIES · v0.1 DEV · VST3**.
+Das vorangestellte kleine v ist Teil der grafischen Versionsanzeige. Diese
+Ergänzung wird ausschließlich in Stromspacer umgesetzt; der veröffentlichte
+Stromclip-Stand und seine Binärdateien bleiben unverändert.

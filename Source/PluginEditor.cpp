@@ -107,7 +107,7 @@ std::vector<live::Caption> StromspacerEditor::captions() const {
         {frame.bypass?"BYPASSED":"STEREO LINKED",{448,541,182,23},13,secondary,centre},
         {"* Level / spectrum estimate",{30,598,320,26},12.5f,secondary},
         {"LIVE SERIES",{24,635,140,22},12.5f,gold,juce::Justification::centredLeft,true},
-        {"0.1 DEV",{232,635,190,22},12.5f,secondary,centre},
+        {"v0.1 DEV",{232,635,190,22},12.5f,secondary,centre},
         {"VST3",{523,635,100,22},13,secondary,right}
     };
     const double top=std::min(16000.0,frame.sampleRate*0.42);
