@@ -1,13 +1,13 @@
-Random seed: 0x4bfea94
+Random seed: 0x755978b
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
-Starting tests in: pluginval / Scan for plugins located in: D:\a\Stromspacer-vst\Stromspacer-vst\build\Stromspacer_artefacts\Release\VST3\Stromspacer.vst3...
+Starting tests in: pluginval / Scan for plugins located in: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3...
 Num plugins found: 1
 
-Testing plugin: VST3-Stromspacer-cb4349a2-bcf6602d
+Testing plugin: VST3-Stromspacer-e59f5c97-bcf6602d
 Stromschlag Audio: Stromspacer v0.1.0
-Completed tests in pluginval / Scan for plugins located in: D:\a\Stromspacer-vst\Stromspacer-vst\build\Stromspacer_artefacts\Release\VST3\Stromspacer.vst3
+Completed tests in pluginval / Scan for plugins located in: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 Completed tests in pluginval / Open plugin (cold)

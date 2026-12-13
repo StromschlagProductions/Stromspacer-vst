@@ -27,9 +27,9 @@ test 1
 1: Full bypass neutral after smoothing; anti-phase stereo sidechain detected; stereo ratio preserved
 1: Block partition invariance: bit identical at 1/17/64/257/1024 samples
 1: Pause response: active 8.5139 dB, after 30 ms 8.50649 dB, after 3.03 s 0.00114518 dB
-1: CPU benchmark: 0.283936 s / 10 s stereo audio, 2.83936 % of one core (includes synthesis)
+1: CPU benchmark: 0.222851 s / 10 s stereo audio, 2.22851 % of one core (includes synthesis)
 1: Audio-thread new allocations: 0; ALL DSP CHECKS PASSED
-1/2 Test #1: DSP ..............................   Passed    4.73 sec
+1/2 Test #1: DSP ..............................   Passed    3.59 sec
 test 2
     Start 2: Processor
 
@@ -37,8 +37,8 @@ test 2
 2: Working Directory: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
 2: Test timeout computed to be: 1500
 2: Processor: mono/stereo/5.1/7.1 x disabled/mono/stereo sidechain; no leakage; host latency 0; state/parameters; editor scale/recall PASSED
-2/2 Test #2: Processor ........................   Passed    2.48 sec
+2/2 Test #2: Processor ........................   Passed    1.45 sec
 
 100% tests passed out of 2
 
-Total Test time (real) =   7.26 sec
+Total Test time (real) =   5.33 sec

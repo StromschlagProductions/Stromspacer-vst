@@ -27,10 +27,10 @@ test 1
 1: Full bypass neutral after smoothing; anti-phase stereo sidechain detected; stereo ratio preserved
 1: Block partition invariance: bit identical at 1/17/64/257/1024 samples
 1: Pause response: active 8.5139 dB, after 30 ms 8.50649 dB, after 3.03 s 0.00114518 dB
-1: CPU benchmark: 0.433899 s / 10 s stereo audio, 4.33899 % of one core (includes synthesis)
+1: CPU benchmark: 0.637527 s / 10 s stereo audio, 6.37527 % of one core (includes synthesis)
 1: Audio-thread new allocations: 0; ALL DSP CHECKS PASSED
-1/1 Test #1: DSP ..............................   Passed    8.60 sec
+1/1 Test #1: DSP ..............................   Passed   10.66 sec
 
 100% tests passed out of 1
 
-Total Test time (real) =   8.63 sec
+Total Test time (real) =  10.77 sec
