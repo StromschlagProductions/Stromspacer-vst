@@ -8,6 +8,7 @@ are checked against Git before any binary is packaged.
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import struct
 import sys
@@ -19,7 +20,10 @@ tested = sys.argv[4]
 out.mkdir(parents=True, exist_ok=True)
 if bundle.name != 'Stromspacer.vst3' or not (bundle / 'Contents/x86_64-win/Stromspacer.vst3').is_file():
     raise SystemExit('Not a Windows x64 Stromspacer VST3 bundle')
-metadata = json.loads((bundle / 'Contents/Resources/moduleinfo.json').read_text(encoding='utf-8-sig'))
+# Steinberg's native moduleinfo writer emits trailing commas. Read the
+# generated metadata without modifying the validated bundle on disk.
+metadata_text = (bundle / 'Contents/Resources/moduleinfo.json').read_text(encoding='utf-8-sig')
+metadata = json.loads(re.sub(r',(?=\s*[}\]])', '', metadata_text))
 if metadata['Version'] != '0.1.0' or metadata['Factory Info']['Vendor'] != 'Stromschlag Audio':
     raise SystemExit('Unexpected VST3 metadata')
 binary = (bundle / 'Contents/x86_64-win/Stromspacer.vst3').read_bytes()
