@@ -1,4 +1,4 @@
-# Stromspacer · 0.1 DEV
+# Stromspacer · v0.1.1 DEV
 
 **Intelligent Dialogue Unmasking · STROMSCHLAG AUDIO / LIVE SERIES**
 
@@ -8,13 +8,19 @@ Dialog-Sidechain. Zwei Makroregler, eigenständige kausale 28-Band-Engine,
 
 ## DEV-Downloads
 
+v0.1.1 DEV korrigiert ausschließlich die BYPASS-Zustandsanzeige. Ein/aus,
+Projektladen und Host-Automation werden in echten nativen Editoren samt
+Pixelscreenshots geprüft. Die DSP- und Prozessordateien bleiben bytegleich.
+Nachweis: [BYPASS-Korrektur](docs/BYPASS-v0.1.1.md).
+
+
 Keine offizielle Veröffentlichung. Vollständig geprüfter Entwicklungsstand
 im eigenen Repository-Branch dev/0.1:
 
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1-DEV-Source.zip)
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1.1-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1.1-DEV-Source.zip)
 - [Hörbeispiele und Messungen](https://github.com/StromschlagProductions/Stromspacer-vst/raw/refs/heads/dev/0.1/downloads/Stromspacer-0.1-DEV-Audio-Examples.zip)
-- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt)
+- [SHA256-Prüfsummen v0.1.1](downloads/SHA256SUMS-v0.1.1.txt)
 
 ## Bedienung
 
@@ -80,7 +86,7 @@ Nur portable DSP-Tests: `-DAUDIO_DSP_ONLY=ON`. Das vollständige Quellpaket
 enthält JUCE 8.0.9 unter `third_party/JUCE`; ohne diesen Ordner lädt CMake den
 festen, SHA256-geprüften JUCE-Commit. VST3 liegt nach dem Build unter
 `build/Stromspacer_artefacts/Release/VST3/`. Kein automatisches Kopieren in
-installierte Pluginverzeichnisse. Numerische Buildversion: 0.1.0.
+installierte Pluginverzeichnisse. Numerische Buildversion: 0.1.1.
 
 Diese DEV-Version dient der praktischen Abnahme an echten Hörspielprojekten.
 Werkseinstellungen sind konservative Entwicklungsausgangswerte. Ein positiver

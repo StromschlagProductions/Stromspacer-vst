@@ -15,6 +15,7 @@ import sys
 import zipfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
+version = (root / 'VERSION').read_text(encoding='ascii').strip()
 bundle, juce, out = [pathlib.Path(p).resolve() for p in sys.argv[1:4]]
 tested = sys.argv[4]
 out.mkdir(parents=True, exist_ok=True)
@@ -24,7 +25,7 @@ if bundle.name != 'Stromspacer.vst3' or not (bundle / 'Contents/x86_64-win/Strom
 # generated metadata without modifying the validated bundle on disk.
 metadata_text = (bundle / 'Contents/Resources/moduleinfo.json').read_text(encoding='utf-8-sig')
 metadata = json.loads(re.sub(r',(?=\s*[}\]])', '', metadata_text))
-if metadata['Version'] != '0.1.0' or metadata['Factory Info']['Vendor'] != 'Stromschlag Audio':
+if metadata['Version'] != version or metadata['Factory Info']['Vendor'] != 'Stromschlag Audio':
     raise SystemExit('Unexpected VST3 metadata')
 binary = (bundle / 'Contents/x86_64-win/Stromspacer.vst3').read_bytes()
 pe = struct.unpack_from('<I', binary, 0x3c)[0]
@@ -33,7 +34,7 @@ if binary[:2] != b'MZ' or binary[pe:pe+4] != b'PE\x00\x00' or struct.unpack_from
 provenance = json.loads((root / 'docs/BUILDINFO.json').read_text(encoding='utf-8'))
 if provenance['tested_code_commit'] != tested or provenance.get('windows_binary_sha256') != hashlib.sha256(binary).hexdigest():
     raise SystemExit('Binary provenance does not match the recorded validated build')
-if b'v0.1 DEV' not in binary:
+if ('v' + version + ' DEV').encode('ascii') not in binary:
     raise SystemExit('Required GUI footer version prefix missing from binary')
 if not (juce / 'CMakeLists.txt').is_file() or not (juce / 'LICENSE.md').is_file():
     raise SystemExit('Complete JUCE source required')
@@ -57,7 +58,7 @@ def archive(path, entries):
         if corrupt:
             raise RuntimeError('Archive CRC failed: ' + corrupt)
 
-base = 'Stromspacer-0.1-DEV-'
+base = 'Stromspacer-' + version + '-DEV-'
 windows = out / (base + 'Windows-x64-VST3.zip')
 sources = out / (base + 'Source.zip')
 examples = out / (base + 'Audio-Examples.zip')
@@ -79,7 +80,8 @@ licenses = [(juce / n, 'Licenses/JUCE/' + n) for n in license_paths]
 archive(windows, [(p, 'Stromspacer.vst3/' + p.relative_to(bundle).as_posix()) for p in files(bundle)] + common + docs + assets + licenses + [(juce / 'LICENSE.md', 'JUCE-LICENSE.md')])
 archive(sources, [(root / n, n) for n in tracked] + [(p, 'third_party/JUCE/' + p.relative_to(juce).as_posix()) for p in files(juce)])
 audio = root / 'docs/measurements'
-archive(examples, [(p, p.name) for p in files(audio) if p.suffix == '.wav' or p.name in ('AUDIO-LIZENZEN.md', 'MESSUNGEN.md', 'measurements.json', 'Real-audio-comparison.png')])
-lines = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name for p in (windows, sources, examples)]
+if list(audio.glob('*.wav')):
+    archive(examples, [(p, p.name) for p in files(audio) if p.suffix == '.wav' or p.name in ('AUDIO-LIZENZEN.md', 'MESSUNGEN.md', 'measurements.json', 'Real-audio-comparison.png')])
+lines = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name for p in (windows, sources, examples) if p.exists()]
 (out / 'SHA256SUMS.txt').write_text('\n'.join(lines) + '\n', encoding='ascii')
 print('\n'.join(lines))

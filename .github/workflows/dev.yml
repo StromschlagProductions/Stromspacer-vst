@@ -41,7 +41,7 @@ jobs:
         shell: pwsh
         run: |
           $info = Get-Content build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3/Contents/Resources/moduleinfo.json -Raw | ConvertFrom-Json
-          if ($info.Version -ne '0.1.0' -or $info.'Factory Info'.Vendor -ne 'Stromschlag Audio') { throw 'Unexpected metadata' }
+          if ($info.Version -ne '0.1.1' -or $info.'Factory Info'.Vendor -ne 'Stromschlag Audio') { throw 'Unexpected metadata' }
           New-Item -ItemType Directory -Force package | Out-Null
           Copy-Item build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3 package/ -Recurse
           Copy-Item README.md,LICENSE,THIRD_PARTY.md,windows-tests.txt package/
@@ -54,19 +54,21 @@ jobs:
           Copy-Item docs/*.png sources/docs/ -Force
           Copy-Item windows-tests.txt sources/docs/validation/
           Copy-Item pluginval-logs sources/docs/validation/windows-pluginval -Recurse
-          Compress-Archive -Path sources/* -DestinationPath Stromspacer-0.1-DEV-Source.zip
-          Compress-Archive -Path package/* -DestinationPath Stromspacer-0.1-DEV-Windows-x64-VST3.zip
-          Get-FileHash Stromspacer-0.1-DEV-Windows-x64-VST3.zip,Stromspacer-0.1-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
+          if (Test-Path sources/downloads) { Remove-Item sources/downloads -Recurse -Force }
+          Compress-Archive -Path sources/* -DestinationPath Stromspacer-0.1.1-DEV-Source.zip
+          Compress-Archive -Path package/* -DestinationPath Stromspacer-0.1.1-DEV-Windows-x64-VST3.zip
+          Get-FileHash Stromspacer-0.1.1-DEV-Windows-x64-VST3.zip,Stromspacer-0.1.1-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromspacer-0.1-DEV-Windows-x64
+          name: Stromspacer-0.1.1-DEV-Windows-x64
           path: |
-            Stromspacer-0.1-DEV-*.zip
+            Stromspacer-0.1.1-DEV-*.zip
             SHA256SUMS.txt
             windows-tests.txt
             pluginval-logs/
             docs/*.png
+            docs/BYPASS-v0.1.1-results.json
   linux:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -93,11 +95,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromspacer-0.1-DEV-Linux-validation
+          name: Stromspacer-0.1.1-DEV-Linux-validation
           path: |
             linux-tests.txt
             pluginval-logs/
             docs/*.png
+            docs/BYPASS-v0.1.1-results.json
   sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -109,5 +112,21 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromspacer-0.1-DEV-Sanitizers
+          name: Stromspacer-0.1.1-DEV-Sanitizers
           path: sanitizers.txt
+
+  deliver-bypass:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev/0.1'
+    needs: [windows, linux, sanitizers]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: build-artifacts
+      - name: Verify unchanged audio and deliver validated GUI update
+        run: python tools/finalize_bypass.py

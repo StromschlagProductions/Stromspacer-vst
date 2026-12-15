@@ -25,7 +25,12 @@ StromspacerEditor::StromspacerEditor(StromspacerProcessor& p):AudioProcessorEdit
     setup(focus,"Focus","0 %: spiegelbildlich. 100 %: tatsächliche Stimme, Sprachgewichtung und Konkurrenz zum Hintergrund. Doppelklick: 65 %.",65);
     amountAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.parameters,"spacer.amount",amount);
     focusAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.parameters,"spacer.focus",focus);
-    content.addAndMakeVisible(bypass);bypass.setClickingTogglesState(true);bypass.setTooltip(juce::String::fromUTF8("Vollständiger Bypass mit kurzer weicher Überblendung zum unveränderten Signal."));
+    content.addAndMakeVisible(bypass);bypass.setClickingTogglesState(true);
+    bypass.setComponentID("spacer.bypass");
+    bypass.setColour(juce::TextButton::buttonOnColourId,live::selected);
+    bypass.setColour(juce::TextButton::buttonColourId,live::control);
+    bypass.setColour(juce::TextButton::textColourOnId,live::text);
+    bypass.setColour(juce::TextButton::textColourOffId,live::text);bypass.setTooltip(juce::String::fromUTF8("Vollständiger Bypass mit kurzer weicher Überblendung zum unveränderten Signal."));
     bypassAttachment=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.parameters,"spacer.bypass",bypass);
     setResizable(true,true);setResizeLimits(495,495,1320,1320);getConstrainer()->setFixedAspectRatio(1);
     const int side=fit(processor.editorSide());setSize(side,side);sizeReady=true;processor.rememberEditorSide(side);
@@ -104,10 +109,10 @@ std::vector<live::Caption> StromspacerEditor::captions() const {
         {"FOCUS",{230,433,192,25},15,text,centre,true},
         {"MAX EQ CUT",{449,445,180,25},14,secondary,centre,true},
         {juce::String(reduction,1)+" dB",{447,481,183,48},32,gold,centre,true},
-        {frame.bypass?"BYPASSED":"STEREO LINKED",{448,541,182,23},13,secondary,centre},
+        {bypass.getToggleState()?"BYPASSED":"STEREO LINKED",{448,541,182,23},13,secondary,centre},
         {"* Level / spectrum estimate",{30,598,320,26},12.5f,secondary},
         {"LIVE SERIES",{24,635,140,22},12.5f,gold,juce::Justification::centredLeft,true},
-        {"v0.1 DEV",{232,635,190,22},12.5f,secondary,centre},
+        {"v0.1.1 DEV",{232,635,190,22},12.5f,secondary,centre},
         {"VST3",{523,635,100,22},13,secondary,right}
     };
     const double top=std::min(16000.0,frame.sampleRate*0.42);
