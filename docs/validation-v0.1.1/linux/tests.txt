@@ -1,0 +1,71 @@
+UpdateCTestConfiguration  from :/home/runner/work/Stromspacer-vst/Stromspacer-vst/build/DartConfiguration.tcl
+Parse Config file:/home/runner/work/Stromspacer-vst/Stromspacer-vst/build/DartConfiguration.tcl
+Test project /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/DSPTests
+1: Working Directory: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
+1: Test timeout computed to be: 1500
+1: Neutral: bit exact without sidechain, at Amount 0, and after 9 s release; 44.1/48/96/192 kHz
+1: Transport: first output at sample 0 with active EQ; sidechain leakage exactly 0
+1: Classic 1 kHz voice: cut -8.45111 dB at 1 kHz; -0.206129 dB at 80 Hz
+1: Bass protection: -8.11581 -> -2.04723 dB; low competition: -8.45111 -> -0.595923 dB
+1: FOCUS continuous/monotonic; quiet -69 dBFS voice detected; no competition gives neutral focused EQ
+1: 8000 Hz: measured stationary worst cut 8.74538 dB; per-bell cap 3.60423 dB
+1: 22050 Hz: measured stationary worst cut 9.57664 dB; per-bell cap 4.678 dB
+1: 44100 Hz: measured stationary worst cut 9.43258 dB; per-bell cap 5.27236 dB
+1: 48000 Hz: measured stationary worst cut 9.6046 dB; per-bell cap 5.27102 dB
+1: 96000 Hz: measured stationary worst cut 9.515 dB; per-bell cap 5.26275 dB
+1: 192000 Hz: measured stationary worst cut 9.2093 dB; per-bell cap 5.25915 dB
+1: Full bypass neutral after smoothing; anti-phase stereo sidechain detected; stereo ratio preserved
+1: Block partition invariance: bit identical at 1/17/64/257/1024 samples
+1: Pause response: active 8.5139 dB, after 30 ms 8.50649 dB, after 3.03 s 0.00114518 dB
+1: CPU benchmark: 0.321707 s / 10 s stereo audio, 3.21707 % of one core (includes synthesis)
+1: Audio-thread new allocations: 0; ALL DSP CHECKS PASSED
+1/3 Test #1: DSP ..............................   Passed    5.49 sec
+test 2
+    Start 2: Processor
+
+2: Test command: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/ProcessorTests_artefacts/Release/ProcessorTests
+2: Working Directory: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
+2: Test timeout computed to be: 1500
+2: Processor: mono/stereo/5.1/7.1 x disabled/mono/stereo sidechain; no leakage; host latency 0; state/parameters; editor scale/recall PASSED
+2/3 Test #2: Processor ........................   Passed    2.14 sec
+test 3
+    Start 3: BypassEditor
+
+3: Test command: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/BypassEditorTests_artefacts/Release/BypassEditorTests "/home/runner/work/Stromspacer-vst/Stromspacer-vst/docs"
+3: Working Directory: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
+3: Test timeout computed to be: 1500
+3: initial-off: status mismatches=0; background=282E34; expected=282E34
+3: initial-off: state=0; actual button pixels and secondary status passed
+3: click-on: status mismatches=0; background=765733; expected=765733
+3: click-on: state=1; actual button pixels and secondary status passed
+3: click-off: status mismatches=0; background=282E34; expected=282E34
+3: click-off: state=0; actual button pixels and secondary status passed
+3: project-load-on: status mismatches=0; background=765733; expected=765733
+3: project-load-on: state=1; actual button pixels and secondary status passed
+3: project-load-off: status mismatches=0; background=282E34; expected=282E34
+3: project-load-off: state=0; actual button pixels and secondary status passed
+3: reopen-on: status mismatches=0; background=765733; expected=765733
+3: reopen-on: state=1; actual button pixels and secondary status passed
+3: reopen-off: status mismatches=0; background=282E34; expected=282E34
+3: reopen-off: state=0; actual button pixels and secondary status passed
+3: automation-on: status mismatches=0; background=765733; expected=765733
+3: automation-on: state=1; actual button pixels and secondary status passed
+3: automation-off: status mismatches=0; background=282E34; expected=282E34
+3: automation-off: state=0; actual button pixels and secondary status passed
+3: automation-on-again: status mismatches=0; background=765733; expected=765733
+3: automation-on-again: state=1; actual button pixels and secondary status passed
+3/3 Test #3: BypassEditor .....................   Passed    3.38 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =  11.09 sec

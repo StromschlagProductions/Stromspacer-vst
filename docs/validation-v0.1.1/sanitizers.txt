@@ -1,0 +1,36 @@
+UpdateCTestConfiguration  from :/home/runner/work/Stromspacer-vst/Stromspacer-vst/build/DartConfiguration.tcl
+Parse Config file:/home/runner/work/Stromspacer-vst/Stromspacer-vst/build/DartConfiguration.tcl
+Test project /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build/DSPTests
+1: Working Directory: /home/runner/work/Stromspacer-vst/Stromspacer-vst/build
+1: Test timeout computed to be: 1500
+1: Neutral: bit exact without sidechain, at Amount 0, and after 9 s release; 44.1/48/96/192 kHz
+1: Transport: first output at sample 0 with active EQ; sidechain leakage exactly 0
+1: Classic 1 kHz voice: cut -8.45111 dB at 1 kHz; -0.206129 dB at 80 Hz
+1: Bass protection: -8.11581 -> -2.04723 dB; low competition: -8.45111 -> -0.595923 dB
+1: FOCUS continuous/monotonic; quiet -69 dBFS voice detected; no competition gives neutral focused EQ
+1: 8000 Hz: measured stationary worst cut 8.74538 dB; per-bell cap 3.60423 dB
+1: 22050 Hz: measured stationary worst cut 9.57664 dB; per-bell cap 4.678 dB
+1: 44100 Hz: measured stationary worst cut 9.43258 dB; per-bell cap 5.27236 dB
+1: 48000 Hz: measured stationary worst cut 9.6046 dB; per-bell cap 5.27102 dB
+1: 96000 Hz: measured stationary worst cut 9.515 dB; per-bell cap 5.26275 dB
+1: 192000 Hz: measured stationary worst cut 9.2093 dB; per-bell cap 5.25915 dB
+1: Full bypass neutral after smoothing; anti-phase stereo sidechain detected; stereo ratio preserved
+1: Block partition invariance: bit identical at 1/17/64/257/1024 samples
+1: Pause response: active 8.5139 dB, after 30 ms 8.50649 dB, after 3.03 s 0.00114518 dB
+1: CPU benchmark: 0.64783 s / 10 s stereo audio, 6.4783 % of one core (includes synthesis)
+1: Audio-thread new allocations: 0; ALL DSP CHECKS PASSED
+1/1 Test #1: DSP ..............................   Passed   12.00 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =  12.12 sec

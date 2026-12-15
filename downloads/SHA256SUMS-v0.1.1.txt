@@ -1,0 +1,2 @@
+b0fa64ddf710220bf6822662e536294fe3a75153c3a82cffc8582278b1842d6b  Stromspacer-0.1.1-DEV-Windows-x64-VST3.zip
+34b801310cec62f2f8a1baff41cc504675aabc3dd28ee891307209bb61af6189  Stromspacer-0.1.1-DEV-Source.zip
