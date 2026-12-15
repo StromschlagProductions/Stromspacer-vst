@@ -94,7 +94,9 @@ Projektzustand laden ein/aus bei offenem Editor, erneutes Öffnen ein/aus
 und Host-Automation von einem Hintergrundthread ein/aus/ein.
 Insgesamt zehn Zustände je Plattform. Gerenderte Hintergrundpixel,
 weiße Schriftpixel und die tatsächlich gezeichnete zusätzliche Statuszeile
-wurden geprüft. Alle Prüfungen bestanden. Echte Editor-Captures und
+wurden geprüft. Der Schriftkantenvergleich erlaubt 2/255 pro Farbkanal für
+positionsabhängige Kantenglättung; falsche oder fehlende Statusbeschriftung
+überschreitet diese Grenze deutlich. Alle Prüfungen bestanden. Echte Editor-Captures und
 Einzelergebnisse befinden sich unter bypass-v0.1.1/windows und linux.
 Außerdem: DSP-/Prozessortests, pluginval Strictness 8 unter Windows/Linux
 und portable DSP-ASan/UBSan bestanden.

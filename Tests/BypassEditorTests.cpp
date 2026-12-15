@@ -63,9 +63,15 @@ private:
         juce::Image expectedStatus(shot.getFormat(),182,23,true);
         {juce::Graphics g(expectedStatus);g.fillAll(live::chassis);
          live::label(g,expected?"BYPASSED":"STEREO LINKED",{0,0,182,23},13,live::secondary,juce::Justification::centred);}
-        int mismatch=0;
-        for(int y=0;y<23;++y)for(int x=0;x<182;++x)
-            if(shot.getPixelAt(x+448,y+541)!=expectedStatus.getPixelAt(x,y))++mismatch;
+        int mismatch=0,maxStatusError=0,exactDifferences=0;
+        for(int y=0;y<23;++y)for(int x=0;x<182;++x) {
+            const auto actual=shot.getPixelAt(x+448,y+541),reference=expectedStatus.getPixelAt(x,y);
+            const int error=std::max({std::abs(actual.getRed()-reference.getRed()),
+                std::abs(actual.getGreen()-reference.getGreen()),std::abs(actual.getBlue()-reference.getBlue())});
+            maxStatusError=std::max(maxStatusError,error);
+            if(error>0)++exactDifferences;
+            if(error>2)++mismatch; // 2/255 for floating-point glyph coverage at translated origins.
+        }
         std::cout<<name<<": status mismatches="<<mismatch<<"; background="<<pixel.toDisplayString(false)<<"; expected="<<rendered.toDisplayString(false)<<'\n';
         CHECK(mismatch==0);
         const auto file=out.getChildFile("Stromspacer-v0.1.1-BYPASS-"+name+".png");file.deleteFile();
@@ -74,7 +80,7 @@ private:
         record->setProperty("background",base.toDisplayString(false));record->setProperty("text",live::text.toDisplayString(false));
         record->setProperty("renderedBackground",pixel.toDisplayString(false));record->setProperty("whiteTextPixels",whitePixels);
         record->setProperty("secondaryStatus",expected?"BYPASSED":"STEREO LINKED");
-        record->setProperty("statusPixelMismatches",mismatch);record->setProperty("nativeDesktopPeer",editor->getPeer()!=nullptr);records.add(juce::var(record));
+        record->setProperty("statusPixelMismatches",mismatch);record->setProperty("maxStatusChannelError",maxStatusError);record->setProperty("exactStatusDifferences",exactDifferences);record->setProperty("nativeDesktopPeer",editor->getPeer()!=nullptr);records.add(juce::var(record));
         std::cout<<name<<": state="<<expected<<"; actual button pixels and secondary status passed\n";
     }
     void timerCallback() override {
