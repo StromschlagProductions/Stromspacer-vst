@@ -7,7 +7,8 @@ class Suite final : private juce::Timer {
 public:
     explicit Suite(juce::File directory):out(directory) {
         out.createDirectory();p.prepareToPlay(48000,64);
-        editor.reset(p.createEditor());editor->setSize(660,660);
+        editor.reset(p.createEditor());editor->setSize(660,660);editor->setTopLeftPosition(20,20);
+        editor->addToDesktop(juce::ComponentPeer::windowIsTemporary);editor->setVisible(true);
         button=find(*editor);CHECK(button!=nullptr);
         started=juce::Time::getMillisecondCounter();startTimer(30);
     }
@@ -21,7 +22,7 @@ private:
         for(auto* child:c.getChildren())if(auto* b=find(*child))return b;
         return nullptr;
     }
-    void reopen(){editor.reset();editor.reset(p.createEditor());editor->setSize(660,660);button=find(*editor);CHECK(button);}
+    void reopen(){editor.reset();editor.reset(p.createEditor());editor->setSize(660,660);editor->setTopLeftPosition(20,20);editor->addToDesktop(juce::ComponentPeer::windowIsTemporary);editor->setVisible(true);button=find(*editor);CHECK(button);}
     void automate(bool value) {
         std::thread worker([this,value]{auto* a=p.getBypassParameter();a->beginChangeGesture();a->setValueNotifyingHost(value?1.f:0.f);a->endChangeGesture();});worker.join();
     }
@@ -36,7 +37,9 @@ private:
         CHECK(e->layoutProblems().isEmpty());
         auto small=button->createComponentSnapshot(button->getLocalBounds(),true,1.f);
         // V4 applies saturation according to keyboard focus, even when not hovered.
-        const auto rendered=base.withMultipliedSaturation(button->hasKeyboardFocus(true)?1.3f:0.9f);
+        auto rendered=base.withMultipliedSaturation(button->hasKeyboardFocus(true)?1.3f:0.9f);
+        if(button->getState()==juce::Button::buttonDown || button->getState()==juce::Button::buttonOver)
+            rendered=rendered.contrasting(button->getState()==juce::Button::buttonDown?0.2f:0.05f);
         const auto pixel=small.getPixelAt(8,small.getHeight()/2);
         CHECK(std::abs(pixel.getRed()-rendered.getRed())<=2);
         CHECK(std::abs(pixel.getGreen()-rendered.getGreen())<=2);
@@ -49,7 +52,7 @@ private:
         CHECK(whitePixels>10);
         auto shot=editor->createComponentSnapshot(editor->getLocalBounds(),true,1.f);
         // Verify the actual painted secondary status, including while transport is stopped.
-        juce::Image expectedStatus(juce::Image::ARGB,182,23,true);
+        juce::Image expectedStatus(shot.getFormat(),182,23,true);
         {juce::Graphics g(expectedStatus);g.fillAll(live::chassis);
          live::label(g,expected?"BYPASSED":"STEREO LINKED",{0,0,182,23},13,live::secondary,juce::Justification::centred);}
         int mismatch=0;

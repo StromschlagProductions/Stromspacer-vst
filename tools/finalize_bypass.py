@@ -1,4 +1,5 @@
 """Run only after native Windows/Linux validation, including real editor tests."""
+import base64
 import hashlib
 import json
 import os
@@ -47,6 +48,10 @@ for platform,folder in [('windows',windows),('linux',linux)]:
     dest.mkdir(parents=True,exist_ok=True)
     for p in (folder/'docs').glob('*v0.1.1-BYPASS-*.png'):shutil.copy2(p,dest/p.name)
     shutil.copy2(folder/'docs/BYPASS-v0.1.1-results.json',dest/'results.json')
+    if platform=='windows':
+        for state in ['on','off']:
+            data=(dest/('Stromspacer-v0.1.1-BYPASS-click-'+state+'.png')).read_bytes()
+            (dest/('preview-'+state+'.base64.txt')).write_text(base64.b64encode(data).decode('ascii'),encoding='ascii')
     for p in (folder/'docs').glob('Stromspacer-0.1.1-DEV-*.png'):shutil.copy2(p,root/'docs'/p.name)
     logs=root/('docs/validation-v0.1.1/'+platform);logs.mkdir(parents=True,exist_ok=True)
     shutil.copy2(folder/(platform+'-tests.txt'),logs/'tests.txt')
