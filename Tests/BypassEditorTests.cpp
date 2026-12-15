@@ -7,9 +7,7 @@ class Suite final : private juce::Timer {
 public:
     explicit Suite(juce::File directory):out(directory) {
         out.createDirectory();p.prepareToPlay(48000,64);
-        editor.reset(p.createEditor());editor->setSize(660,660);editor->setTopLeftPosition(20,20);
-        editor->addToDesktop(juce::ComponentPeer::windowIsTemporary);editor->setVisible(true);
-        button=find(*editor);CHECK(button!=nullptr);
+        reopen();
         started=juce::Time::getMillisecondCounter();startTimer(30);
     }
     int result=1;
@@ -22,7 +20,15 @@ private:
         for(auto* child:c.getChildren())if(auto* b=find(*child))return b;
         return nullptr;
     }
-    void reopen(){editor.reset();editor.reset(p.createEditor());editor->setSize(660,660);editor->setTopLeftPosition(20,20);editor->addToDesktop(juce::ComponentPeer::windowIsTemporary);editor->setVisible(true);button=find(*editor);CHECK(button);}
+    void reopen(){
+        editor.reset();editor.reset(p.createEditor());editor->setSize(660,660);
+       #if JUCE_WINDOWS
+        editor->setTopLeftPosition(20,20);
+        editor->addToDesktop(juce::ComponentPeer::windowIsTemporary);
+        editor->setVisible(true);
+       #endif
+        button=find(*editor);CHECK(button);
+    }
     void automate(bool value) {
         std::thread worker([this,value]{auto* a=p.getBypassParameter();a->beginChangeGesture();a->setValueNotifyingHost(value?1.f:0.f);a->endChangeGesture();});worker.join();
     }
@@ -50,7 +56,9 @@ private:
             if(c.getRed()>230 && c.getGreen()>230 && c.getBlue()>230)++whitePixels;
         }
         CHECK(whitePixels>10);
-        auto shot=editor->createComponentSnapshot(editor->getLocalBounds(),true,1.f);
+        auto* surface=button->getParentComponent();
+        auto shot=surface->createComponentSnapshot(surface->getLocalBounds(),true,1.f);
+        CHECK(shot.getWidth()==660 && shot.getHeight()==660);
         // Verify the actual painted secondary status, including while transport is stopped.
         juce::Image expectedStatus(shot.getFormat(),182,23,true);
         {juce::Graphics g(expectedStatus);g.fillAll(live::chassis);
@@ -58,6 +66,7 @@ private:
         int mismatch=0;
         for(int y=0;y<23;++y)for(int x=0;x<182;++x)
             if(shot.getPixelAt(x+448,y+541)!=expectedStatus.getPixelAt(x,y))++mismatch;
+        std::cout<<name<<": status mismatches="<<mismatch<<"; background="<<pixel.toDisplayString(false)<<"; expected="<<rendered.toDisplayString(false)<<'\n';
         CHECK(mismatch==0);
         const auto file=out.getChildFile("Stromspacer-v0.1.1-BYPASS-"+name+".png");file.deleteFile();
         juce::FileOutputStream stream(file);CHECK(stream.openedOk());CHECK(juce::PNGImageFormat().writeImageToStream(shot,stream));
@@ -65,14 +74,19 @@ private:
         record->setProperty("background",base.toDisplayString(false));record->setProperty("text",live::text.toDisplayString(false));
         record->setProperty("renderedBackground",pixel.toDisplayString(false));record->setProperty("whiteTextPixels",whitePixels);
         record->setProperty("secondaryStatus",expected?"BYPASSED":"STEREO LINKED");
-        record->setProperty("statusPixelMismatches",mismatch);records.add(juce::var(record));
+        record->setProperty("statusPixelMismatches",mismatch);record->setProperty("nativeDesktopPeer",editor->getPeer()!=nullptr);records.add(juce::var(record));
         std::cout<<name<<": state="<<expected<<"; actual button pixels and secondary status passed\n";
     }
     void timerCallback() override {
         try {
             const auto now=juce::Time::getMillisecondCounter();
             if(now-started>15000)throw std::runtime_error("Editor state test timeout");
-            if(changed!=0 && now-changed<350)return; // Let actual click animation and async attachments settle.
+            if(changed!=0 && now-changed<350){
+                // Offscreen Linux still paints real frames so JUCE's flash/release
+                // animation advances through the normal timer/message path.
+                auto warm=editor->createComponentSnapshot(editor->getLocalBounds(),true,1.f);
+                return;
+            }
             switch(phase) {
                 case 0:capture("initial-off",false);p.getStateInformation(off);button->triggerClick();break;
                 case 1:capture("click-on",true);p.getStateInformation(on);button->triggerClick();break;

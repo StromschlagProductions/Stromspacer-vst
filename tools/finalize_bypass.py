@@ -87,7 +87,9 @@ ebenfalls diesem Zustand und bleibt auch bei stehendem Transport aktuell.
 
 ## Tatsächlich geprüft
 
-Native Windows- und Linux-Editoren: echter JUCE-Button-Klick ein/aus,
+Windows: natives Editorfenster; Linux: echte JUCE-Editor-Komponente mit
+Ereignisschleife und Offscreen-Rendering (Xvfb ohne Fenstermanager).
+Prüfung auf der unveränderten logischen Editorfläche: echter Button-Klick ein/aus,
 Projektzustand laden ein/aus bei offenem Editor, erneutes Öffnen ein/aus
 und Host-Automation von einem Hintergrundthread ein/aus/ein.
 Insgesamt zehn Zustände je Plattform. Gerenderte Hintergrundpixel,
