@@ -1,0 +1,44 @@
+{
+  "product": "Stromspacer",
+  "version": "1.0.0",
+  "source_commit": "b9ffe12a8dde3dd7c0df08d8e322c30d8e9cea3c",
+  "capture": "actual native Windows x64 JUCE editor",
+  "images": [
+    {
+      "file": "Stromspacer-v1.0-75.png",
+      "sha256": "111fedac18052847acc43a4789951472bdc2f27f61278f471027c2a5fc5b4279",
+      "width": 495,
+      "height": 495
+    },
+    {
+      "file": "Stromspacer-v1.0-100.png",
+      "sha256": "17af139c178c1e51bd7f4f3a31ca88b4f4ff61f810b6d079b6ce59d82c53d8dd",
+      "width": 660,
+      "height": 660
+    },
+    {
+      "file": "Stromspacer-v1.0-125.png",
+      "sha256": "75f7020ebb1522cd417f834166754c956f2df7feb72cfd6e414df1aaef022c76",
+      "width": 825,
+      "height": 825
+    },
+    {
+      "file": "Stromspacer-v1.0-150.png",
+      "sha256": "775c58b38e9c51111b6dabd5b759258ed56b69ebfffef76476c26be9d7a730c7",
+      "width": 990,
+      "height": 990
+    },
+    {
+      "file": "Stromspacer-v1.0-200.png",
+      "sha256": "c5ec91b52d30f7ccd25a6d8dd535393fd1eafa3ab608af18b02ece43f06f7e7e",
+      "width": 1320,
+      "height": 1320
+    },
+    {
+      "file": "Stromspacer-v1.0-100-HiDPI.png",
+      "sha256": "d44259e2f75e2d57e9658525fa79fb94722a1998630ee4b22b7bd3328e3d52b5",
+      "width": 1320,
+      "height": 1320
+    }
+  ]
+}

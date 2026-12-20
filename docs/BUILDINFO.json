@@ -1,8 +1,47 @@
 {
   "product": "Stromspacer",
   "version": "1.0.0",
+  "public_version": "1.0",
+  "channel": "stable",
   "release_tag": "v1.0",
+  "build_commit": "b9ffe12a8dde3dd7c0df08d8e322c30d8e9cea3c",
+  "tested_code_commit": "b9ffe12a8dde3dd7c0df08d8e322c30d8e9cea3c",
+  "source_commit": "b9ffe12a8dde3dd7c0df08d8e322c30d8e9cea3c",
+  "release_commit": "b9ffe12a8dde3dd7c0df08d8e322c30d8e9cea3c",
+  "windows_plugin_sha256": "8e870fa140c53d7df417a26e859919db7edfb15e5cfb8632f5ec1b55b8e14eb8",
+  "windows_binary_sha256": "8e870fa140c53d7df417a26e859919db7edfb15e5cfb8632f5ec1b55b8e14eb8",
   "accepted_commit": "4ba7e705542f9d763953b0d266681bba16ea483d",
-  "native_record": "https://github.com/StromschlagProductions/Stromspacer-vst/releases/download/v1.0/Stromspacer-v1.0-BUILDINFO.json",
-  "note": "The attached native release record and both packaged records contain the exact tested product commit, DLL hash and completed validation jobs."
+  "accepted_branch": "dev/0.1",
+  "accepted_frozen_sources": {
+    "Source/PluginEditor.h": "eae6e9540aff67eebc1c042de940c399e5b12ccb98b702e3d00471f94e8981bb",
+    "Source/PluginProcessor.cpp": "a5e00c52bd1f7be1a577c75402d5b6a7d72049d4ce34396bb382d37e6c4ea45f",
+    "Source/SpacerEngine.h": "4fa7c17925de0a948c34a79b271660d5e6c50107f2b5eeabe31c0256b2fee900",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "ab1e23421bff6f79dfd50998f3b9c7118ef476fb2c6bb6d9b81c6bcd22a429d9",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/PluginProcessor.h": "edff53244b41e8b9f6b2711b3e192ef447f68c4e03e7a853f047eb78642e3f12"
+  },
+  "vst3_cids": [
+    "ABCDEF019182FAEB5374726D53747370",
+    "ABCDEF011234ABCD5374726D53747370"
+  ],
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "product_font": {
+    "family": "Selawik",
+    "style": "Bold",
+    "embedded": true,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+  },
+  "validation_run": "https://github.com/StromschlagProductions/Stromspacer-vst/actions/runs/50596087338",
+  "windows_tests": "passed",
+  "windows_pluginval_strictness": 8,
+  "official_release": true,
+  "manual_acceptance": "The user accepted the development version in practical listening tests; no additional agent-performed Studio One session is asserted.",
+  "validated_jobs": [
+    "windows",
+    "linux",
+    "sanitizers"
+  ],
+  "archives_verified": "ZIP CRC, input SHA256, AMD64 PE, unchanged DLL, module identity/CIDs, full corresponding source, JUCE and licenses"
 }
