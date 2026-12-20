@@ -1,9 +1,4 @@
-name: Stromspacer DEV validation
-on:
-  push:
-    paths-ignore: ['docs/**', 'README.md', 'THIRD_PARTY.md']
-  pull_request:
-  workflow_dispatch:
+name: Stromspacer 1.0 release validation
 env:
   CMAKE_BUILD_PARALLEL_LEVEL: 2
 permissions:
@@ -16,117 +11,188 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - run: cmake -S . -B build -A x64
-      - run: cmake --build build --config Release --parallel 2
-      - run: ctest --test-dir build -C Release --output-on-failure -V --output-log windows-tests.txt
-      - name: Actual GUI captures and layout checks
-        run: ./build/StromspacerScreenshot_artefacts/Release/StromspacerScreenshot.exe "${{ github.workspace }}/docs"
-      - name: pluginval strictness 8
-        shell: pwsh
-        timeout-minutes: 12
-        run: |
-          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
-          if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
-          Expand-Archive pluginval.zip -DestinationPath pluginval
-          New-Item -ItemType Directory -Force pluginval-logs | Out-Null
-          $logs = (Resolve-Path pluginval-logs).Path
-          $bundle = (Resolve-Path build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3).Path
-          $p = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
-          Get-Content "$logs/stdout.txt"
-          if ($p.ExitCode -ne 0) { throw "pluginval exit $($p.ExitCode)" }
-          python tools/check_pluginval.py $logs
-          if ($LASTEXITCODE -ne 0) { throw 'pluginval log gate failed' }
-      - name: Package DEV artifacts (no release)
-        shell: pwsh
-        run: |
-          $info = Get-Content build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3/Contents/Resources/moduleinfo.json -Raw | ConvertFrom-Json
-          if ($info.Version -ne '0.1.1' -or $info.'Factory Info'.Vendor -ne 'Stromschlag Audio') { throw 'Unexpected metadata' }
-          New-Item -ItemType Directory -Force package | Out-Null
-          Copy-Item build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3 package/ -Recurse
-          Copy-Item README.md,LICENSE,THIRD_PARTY.md,windows-tests.txt package/
-          Copy-Item docs,Assets,pluginval-logs package/ -Recurse
-          Copy-Item build/_deps/juce-src/LICENSE.md package/JUCE-LICENSE.md
-          git archive --format=zip --output=source.zip HEAD
-          Expand-Archive source.zip -DestinationPath sources
-          New-Item -ItemType Directory -Force sources/third_party | Out-Null
-          Copy-Item build/_deps/juce-src sources/third_party/JUCE -Recurse
-          Copy-Item docs/*.png sources/docs/ -Force
-          Copy-Item windows-tests.txt sources/docs/validation/
-          Copy-Item pluginval-logs sources/docs/validation/windows-pluginval -Recurse
-          if (Test-Path sources/downloads) { Remove-Item sources/downloads -Recurse -Force }
-          Compress-Archive -Path sources/* -DestinationPath Stromspacer-0.1.1-DEV-Source.zip
-          Compress-Archive -Path package/* -DestinationPath Stromspacer-0.1.1-DEV-Windows-x64-VST3.zip
-          Get-FileHash Stromspacer-0.1.1-DEV-Windows-x64-VST3.zip,Stromspacer-0.1.1-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Stromspacer-0.1.1-DEV-Windows-x64
-          path: |
-            Stromspacer-0.1.1-DEV-*.zip
-            SHA256SUMS.txt
-            windows-tests.txt
-            pluginval-logs/
-            docs/*.png
-            docs/BYPASS-v0.1.1-results.json
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - name: Preserve accepted audio, state, IDs and resources
+      run: python tools/release_common.py check
+    - run: cmake -S . -B build -A x64
+    - run: cmake --build build --config Release --parallel 2
+    - run: ctest --test-dir build -C Release --output-on-failure -V --output-log windows-tests.txt
+    - name: Actual GUI captures and layout checks
+      run: ./build/StromspacerScreenshot_artefacts/Release/StromspacerScreenshot.exe "${{ github.workspace }}/docs"
+    - name: pluginval strictness 8
+      shell: pwsh
+      timeout-minutes: 12
+      run: |
+        curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+        if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
+        Expand-Archive pluginval.zip -DestinationPath pluginval
+        New-Item -ItemType Directory -Force pluginval-logs | Out-Null
+        $logs = (Resolve-Path pluginval-logs).Path
+        $bundle = (Resolve-Path build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3).Path
+        $p = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
+        Get-Content "$logs/stdout.txt"
+        if ($p.ExitCode -ne 0) { throw "pluginval exit $($p.ExitCode)" }
+        python tools/check_pluginval.py $logs
+        if ($LASTEXITCODE -ne 0) { throw 'pluginval log gate failed' }
+    - name: Record exact validated native build
+      run: python tools/release_common.py windows-info
+    - name: Package complete official release candidates (no publication)
+      run: python tools/package_dev.py build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3 build/_deps/juce-src release-candidate
+        "${{ github.sha }}"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Stromspacer-v1.0-Windows-x64
+        path: |
+          Stromspacer-v1.0-*.zip
+          windows-tests.txt
+          pluginval-logs/
+          docs/*.png
+          docs/BYPASS-v1.0-results.json
+          release-candidate/Stromspacer-v1.0-*.zip
+          release-candidate/SHA256SUMS.txt
+          docs/BUILDINFO.json
+          docs/Stromspacer-v1.0-BYPASS-*.png
+    if: github.ref != 'refs/heads/publish/v1.0'
   linux:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - name: Native JUCE dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libasound2-dev xvfb
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build --parallel 2
-      - run: xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt
-      - run: xvfb-run -a ./build/StromspacerScreenshot_artefacts/Release/StromspacerScreenshot "$PWD/docs"
-      - name: pluginval strictness 8
-        run: |
-          curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip -o pluginval.zip
-          echo 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum -c -
-          unzip -q pluginval.zip -d pluginval
-          chmod +x pluginval/pluginval
-          mkdir -p pluginval-logs
-          xvfb-run -a pluginval/pluginval --strictness-level 8 --output-dir "$PWD/pluginval-logs" --validate "$PWD/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3" > pluginval-logs/stdout.txt 2>&1
-          cat pluginval-logs/stdout.txt
-          python3 tools/check_pluginval.py pluginval-logs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Stromspacer-0.1.1-DEV-Linux-validation
-          path: |
-            linux-tests.txt
-            pluginval-logs/
-            docs/*.png
-            docs/BYPASS-v0.1.1-results.json
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - name: Preserve accepted audio, state, IDs and resources
+      run: python tools/release_common.py check
+    - name: Native JUCE dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libasound2-dev xvfb
+    - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+    - run: cmake --build build --parallel 2
+    - run: xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log linux-tests.txt
+    - run: xvfb-run -a ./build/StromspacerScreenshot_artefacts/Release/StromspacerScreenshot "$PWD/docs"
+    - name: pluginval strictness 8
+      run: |
+        curl -fsSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip -o pluginval.zip
+        echo 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum -c -
+        unzip -q pluginval.zip -d pluginval
+        chmod +x pluginval/pluginval
+        mkdir -p pluginval-logs
+        xvfb-run -a pluginval/pluginval --strictness-level 8 --output-dir "$PWD/pluginval-logs" --validate "$PWD/build/Stromspacer_artefacts/Release/VST3/Stromspacer.vst3" > pluginval-logs/stdout.txt 2>&1
+        cat pluginval-logs/stdout.txt
+        python3 tools/check_pluginval.py pluginval-logs
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Stromspacer-v1.0-Linux-validation
+        path: |
+          linux-tests.txt
+          pluginval-logs/
+          docs/*.png
+          docs/BYPASS-v1.0-results.json
+    if: github.ref != 'refs/heads/publish/v1.0'
   sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
-      - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure -V --output-log sanitizers.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Stromspacer-0.1.1-DEV-Sanitizers
-          path: sanitizers.txt
-
-  deliver-bypass:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev/0.1'
-    needs: [windows, linux, sanitizers]
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - name: Preserve accepted audio, state, IDs and resources
+      run: python tools/release_common.py check
+    - run: cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined
+        -fno-sanitize-recover=all -fno-omit-frame-pointer"
+    - run: cmake --build build --parallel 2
+    - run: ctest --test-dir build --output-on-failure -V --output-log sanitizers.txt
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Stromspacer-v1.0-Sanitizers
+        path: sanitizers.txt
+    if: github.ref != 'refs/heads/publish/v1.0'
+  candidate:
+    if: github.ref != 'refs/heads/publish/v1.0'
+    needs:
+    - windows
+    - linux
+    - sanitizers
     runs-on: ubuntu-latest
-    permissions:
+    timeout-minutes: 20
+    permissions: &id001
       contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          path: build-artifacts
-      - name: Verify unchanged audio and deliver validated GUI update
-        run: python tools/finalize_bypass.py
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - uses: actions/download-artifact@v4
+      with:
+        path: validation-artifacts
+    - name: Verify and combine actual native release evidence
+      run: python tools/release_common.py assemble validation-artifacts "${{ github.run_id }}"
+    - name: Stage real Windows screenshots and completed test evidence
+      run: |-
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git switch -c review/v1.0-${{ github.run_id }}-${{ github.run_attempt }}
+        git add docs
+        git commit -m 'Native 1.0 release screenshots and validated evidence [skip ci]'
+        git push origin HEAD
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Stromspacer-v1.0-Verified-Candidate
+        path: release-assets/
+        if-no-files-found: error
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/publish/v1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: *id001
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - name: Require completed native validation of this exact commit
+      run: python tools/release_common.py find-run
+    - uses: actions/download-artifact@v4
+      with:
+        path: validation-artifacts
+        run-id: ${{ env.VALIDATED_RUN }}
+        github-token: ${{ github.token }}
+    - name: Reverify complete archives and native evidence
+      run: python tools/release_common.py assemble validation-artifacts "$VALIDATED_RUN" --complete
+    - name: Publish authorized stable release after verified upload
+      run: python tools/release_common.py publish
+'on':
+  push:
+    branches:
+    - dev/**
+    - release/1.0
+    - publish/v1.0
+    paths-ignore:
+    - docs/**
+    - README.md
+    - THIRD_PARTY.md
+  pull_request: null
+  workflow_dispatch: {}

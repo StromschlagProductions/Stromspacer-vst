@@ -1,0 +1,87 @@
+{
+  "product": "Stromspacer",
+  "accepted_branch": "dev/0.1",
+  "accepted_commit": "4ba7e705542f9d763953b0d266681bba16ea483d",
+  "accepted_frozen_sources": {
+    "Source/PluginEditor.h": "eae6e9540aff67eebc1c042de940c399e5b12ccb98b702e3d00471f94e8981bb",
+    "Source/PluginProcessor.cpp": "a5e00c52bd1f7be1a577c75402d5b6a7d72049d4ce34396bb382d37e6c4ea45f",
+    "Source/SpacerEngine.h": "4fa7c17925de0a948c34a79b271660d5e6c50107f2b5eeabe31c0256b2fee900",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "ab1e23421bff6f79dfd50998f3b9c7118ef476fb2c6bb6d9b81c6bcd22a429d9",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/PluginProcessor.h": "edff53244b41e8b9f6b2711b3e192ef447f68c4e03e7a853f047eb78642e3f12"
+  },
+  "release_inputs": {
+    "Assets/LUCIDE-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "Assets/fonts/OFL.txt": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+    "Assets/fonts/ORIGIN.md": "84d6ec44b21914583f148a1a564d6453fe13d0f251a7f85a11b11fad84cc2a4b",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
+    "Assets/icons/audio-lines.svg": "3942b8a5d6bccc927a55f857f0d44b90e2663470cd2d569000c9b60c37578dfa",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
+    "CMakeLists.txt": "4d6512974c75c0ac050274e01c0bd7e64f935f46bb55033ffcbea6f9c4bab0fe",
+    "Source/EditorGeometry.h": "ab1e23421bff6f79dfd50998f3b9c7118ef476fb2c6bb6d9b81c6bcd22a429d9",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/PluginEditor.cpp": "549bbc9fe057e60fb4814b7ec3409294751fbc163d288fbef1530307cf32eebe",
+    "Source/PluginEditor.h": "eae6e9540aff67eebc1c042de940c399e5b12ccb98b702e3d00471f94e8981bb",
+    "Source/PluginProcessor.cpp": "a5e00c52bd1f7be1a577c75402d5b6a7d72049d4ce34396bb382d37e6c4ea45f",
+    "Source/PluginProcessor.h": "edff53244b41e8b9f6b2711b3e192ef447f68c4e03e7a853f047eb78642e3f12",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/SpacerEngine.h": "4fa7c17925de0a948c34a79b271660d5e6c50107f2b5eeabe31c0256b2fee900",
+    "Tests/BypassEditorTests.cpp": "67f62b8351d98e9a4f84268030b2e2dd5e0476c9854167eb16b55d491446bccf",
+    "Tests/DSPTests.cpp": "1b4fd28cd077be128593f25bd560b1b19eda3d7106c91722e034ec835e85f03a",
+    "Tests/ProcessorTests.cpp": "46d0d041cbed8aebaade2929cabecce4bfc01950668c15f4278bc758f5be57a5",
+    "Tests/Test.h": "870990e7b4c696d364f59552f4848f1a43ddfba216cd2bc5bf253342823cfaac",
+    "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "tools/check_pluginval.py": "0c076e70b7471dc9b1e08fdf640dac04c054ba47515379d36c75494e53c9f657",
+    "tools/export_ci.py": "dd845b4b207a3601526c85c6ee4e7c3d1950f9f684bc44e44b192765d69efc30",
+    "tools/finalize_bypass.py": "2bec1ece1aa222ecba63e91db3d368f19e6841006e665dc132e81922360ddd9e",
+    "tools/measure.py": "56636dfe890014f1fd196143327189b7841eabeef9470928cc2c3722ca3acbc6",
+    "tools/package_dev.py": "e14a1142e8ca6da52003f2cf5bb9892278d1e846ef6e65f38900e9a555523a3d",
+    "tools/render.cpp": "ecae1dfe5b252e9766dca9928798e1349f15a4c500b0eaef29f434ece43d7682",
+    "tools/screenshot.cpp": "5113cf99024a6b1e733296fa1667e400f0f4d39033f49a54db37e76be2500718",
+    "tools/release_common.py": "5c50626e7a9db954490136644dac77da055eff91ef29809c09972c33d2fd544e"
+  },
+  "gui_dimensions": {
+    "75": [
+      495,
+      495
+    ],
+    "100": [
+      660,
+      660
+    ],
+    "125": [
+      825,
+      825
+    ],
+    "150": [
+      990,
+      990
+    ],
+    "200": [
+      1320,
+      1320
+    ],
+    "HiDPI": [
+      1320,
+      1320
+    ]
+  },
+  "identities": [
+    "PLUGIN_MANUFACTURER_CODE Strm",
+    "PLUGIN_CODE Stsp",
+    "BUNDLE_ID \"audio.stromschlag.stromspacer\"",
+    "PRODUCT_NAME \"Stromspacer\""
+  ],
+  "cids": [
+    "ABCDEF019182FAEB5374726D53747370",
+    "ABCDEF011234ABCD5374726D53747370"
+  ],
+  "windows_tests": "windows-tests.txt",
+  "linux_tests": "linux-tests.txt",
+  "windows_pluginval": "pluginval-logs",
+  "linux_pluginval": "pluginval-logs"
+}

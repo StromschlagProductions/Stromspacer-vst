@@ -6,7 +6,7 @@
   und Lucide-Asset: StromschlagProductions/Stromclip-vst; genaue Commits und
   Anpassungen in `docs/REFERENZ.md`. Originale Kennzeichnung bleibt erhalten.
 - JUCE 8.0.9, Commit `f72bad64d29715216226685810c5196bd0d79d77`,
-  https://github.com/juce-framework/JUCE : AGPLv3/commercial. Für diese DEV-
+  https://github.com/juce-framework/JUCE : AGPLv3/commercial. Für diese Release-
   Fassung gilt die AGPLv3-Option. Vollständige unveränderte Bedingungen in
   `third_party/JUCE/LICENSE.md` und den jeweiligen Modulen. Der vollständige
   JUCE-Quellbaum gehört zum Quellpaket, einschließlich eingebetteter Lizenzen.

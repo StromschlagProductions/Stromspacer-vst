@@ -1,4 +1,4 @@
-# DSP-Engine · Stromspacer 0.1 DEV
+# DSP-Engine · Stromspacer 1.0
 
 ## Architektur und Latenz
 

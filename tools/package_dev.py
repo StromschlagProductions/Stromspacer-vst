@@ -34,7 +34,7 @@ if binary[:2] != b'MZ' or binary[pe:pe+4] != b'PE\x00\x00' or struct.unpack_from
 provenance = json.loads((root / 'docs/BUILDINFO.json').read_text(encoding='utf-8'))
 if provenance['tested_code_commit'] != tested or provenance.get('windows_binary_sha256') != hashlib.sha256(binary).hexdigest():
     raise SystemExit('Binary provenance does not match the recorded validated build')
-if ('v' + version + ' DEV').encode('ascii') not in binary:
+if b'v1.0' not in binary:
     raise SystemExit('Required GUI footer version prefix missing from binary')
 if not (juce / 'CMakeLists.txt').is_file() or not (juce / 'LICENSE.md').is_file():
     raise SystemExit('Complete JUCE source required')
@@ -58,7 +58,7 @@ def archive(path, entries):
         if corrupt:
             raise RuntimeError('Archive CRC failed: ' + corrupt)
 
-base = 'Stromspacer-' + version + '-DEV-'
+base = 'Stromspacer-v1.0-'
 windows = out / (base + 'Windows-x64-VST3.zip')
 sources = out / (base + 'Source.zip')
 examples = out / (base + 'Audio-Examples.zip')

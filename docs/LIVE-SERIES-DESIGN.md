@@ -91,3 +91,7 @@ vorangestelltes **v**, z. B. LIVE SERIES · v0.1 DEV · VST3 oder
 LIVE SERIES · v1.0 · VST3. Der veröffentlichte Stromclip-Release wird hierdurch
 nicht nachträglich geändert. Dieser Projektstand setzt den Nachtrag nur für
 Stromspacer um.
+
+## Verbindlicher Versionsstandard für offizielle Releases
+
+Alle vier Produkte verwenden ein kleines v ohne Leerzeichen vor der öffentlichen Versionsnummer: **LIVE SERIES · v1.0 · VST3**. Entwicklungsstände tragen **v0.1 DEV**, **v0.2 DEV** usw. Dieser Release-Abschluss übernimmt den vorhandenen Look, das Original-Logo, Selawik Bold und die bestehende Palette unverändert.

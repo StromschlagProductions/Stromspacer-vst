@@ -15,11 +15,11 @@ int main(int argc,char** argv) {
             p.processBlock(b,midi);if(block%8==0)actual->refreshVisualisation();
         }
         actual->refreshVisualisation();auto issues=actual->layoutProblems();if(!issues.isEmpty()){std::cerr<<issues.joinIntoString("\n")<<'\n';return 3;}
-        auto file=out.getChildFile("Stromspacer-0.1.1-DEV-"+juce::String(percent)+".png");file.deleteFile();juce::FileOutputStream stream(file);
+        auto file=out.getChildFile("Stromspacer-v1.0-"+juce::String(percent)+".png");file.deleteFile();juce::FileOutputStream stream(file);
         if(!stream.openedOk()||!juce::PNGImageFormat().writeImageToStream(editor->createComponentSnapshot(editor->getLocalBounds(),true,1),stream))return 4;
         std::cout<<file.getFileName()<<": "<<side<<" x "<<side<<"; layout passed; real JUCE editor / synthetic harmonic input\n";
     }
-    editor->setSize(660,660);auto hi=out.getChildFile("Stromspacer-0.1.1-DEV-100-HiDPI.png");hi.deleteFile();juce::FileOutputStream stream(hi);
+    editor->setSize(660,660);auto hi=out.getChildFile("Stromspacer-v1.0-100-HiDPI.png");hi.deleteFile();juce::FileOutputStream stream(hi);
     if(!juce::PNGImageFormat().writeImageToStream(editor->createComponentSnapshot(editor->getLocalBounds(),true,2),stream))return 5;
     return 0;
 }

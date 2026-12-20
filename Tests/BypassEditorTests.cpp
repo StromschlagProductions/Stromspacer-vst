@@ -74,7 +74,7 @@ private:
         }
         std::cout<<name<<": status mismatches="<<mismatch<<"; background="<<pixel.toDisplayString(false)<<"; expected="<<rendered.toDisplayString(false)<<'\n';
         CHECK(mismatch==0);
-        const auto file=out.getChildFile("Stromspacer-v0.1.1-BYPASS-"+name+".png");file.deleteFile();
+        const auto file=out.getChildFile("Stromspacer-v1.0-BYPASS-"+name+".png");file.deleteFile();
         juce::FileOutputStream stream(file);CHECK(stream.openedOk());CHECK(juce::PNGImageFormat().writeImageToStream(shot,stream));
         auto* record=new juce::DynamicObject();record->setProperty("case",name);record->setProperty("enabled",expected);
         record->setProperty("background",base.toDisplayString(false));record->setProperty("text",live::text.toDisplayString(false));
@@ -104,7 +104,7 @@ private:
                 case 7:capture("automation-on",true);automate(false);break;
                 case 8:capture("automation-off",false);automate(true);break;
                 case 9:capture("automation-on-again",true);
-                    CHECK(out.getChildFile("BYPASS-v0.1.1-results.json").replaceWithText(juce::JSON::toString(juce::var(records))));
+                    CHECK(out.getChildFile("BYPASS-v1.0-results.json").replaceWithText(juce::JSON::toString(juce::var(records))));
                     result=0;stopTimer();juce::MessageManager::getInstance()->stopDispatchLoop();return;
             }
             ++phase;changed=now;
